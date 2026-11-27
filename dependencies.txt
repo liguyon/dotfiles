@@ -1,0 +1,5 @@
+fd
+bat
+fzf
+nvim
+zoxide

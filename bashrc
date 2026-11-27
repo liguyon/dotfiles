@@ -30,7 +30,6 @@ export FZF_DEFAULT_COMMAND="fd --type f"
 
 # Aliases
 alias vim=nvim
-alias cdd="cd $HOME/desktop"
 alias ls="ls -lh --color=auto"
 alias la="ls -a"
 
@@ -41,3 +40,5 @@ vf() {
 bf() {
     bat "$(fzf)"
 }
+
+eval "$(zoxide init bash)"
