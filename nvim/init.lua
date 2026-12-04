@@ -75,12 +75,38 @@ vim.lsp.enable("gopls")
 ------------------------------------------------------------
 require("conform").setup({
   formatters_by_ft = {
-    gdscript = { "gdscript-formatter" },
     lua = { "stylua" },
     go = { "goimports" },
   },
   format_on_save = {
     timeout_ms = 500,
-    lsp_format = "fallback", -- other filetypes use LSP formatting if available
+    lsp_format = "fallback",
   },
 })
+
+------------------------------------------------------------
+-- tmux: run make targets in adjacent pane
+------------------------------------------------------------
+local tmux_target = "{last}"
+
+local make_targets = {
+  b = "build",
+  r = "run",
+  t = "test",
+  c = "check",
+}
+
+local function tmux_make(target)
+  if not vim.env.TMUX then
+    vim.notify("Not inside tmux", vim.log.levels.WARN)
+    return
+  end
+  vim.cmd("silent! write")
+  vim.system({ "tmux", "send-keys", "-t", tmux_target, "make " .. target, "Enter" })
+end
+
+for key, target in pairs(make_targets) do
+  vim.keymap.set("n", "<leader>m" .. key, function()
+    tmux_make(target)
+  end, { desc = "Tmux: make " .. target })
+end
