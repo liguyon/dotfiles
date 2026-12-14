@@ -17,6 +17,7 @@ vim.pack.add({
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/MeanderingProgrammer/render-markdown.nvim",
   "https://github.com/sainnhe/everforest",
+  "https://github.com/lewis6991/gitsigns.nvim",
 })
 
 ------------------------------------------------------------
@@ -39,6 +40,26 @@ vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope Buffers" 
 vim.keymap.set("n", "<leader>fr", builtin.oldfiles, { desc = "Telescope Recent files" })
 vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "Telescope Keymaps" })
 vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Telescope Diagnostics" })
+
+------------------------------------------------------------
+-- Gitsigns
+------------------------------------------------------------
+require("gitsigns").setup({
+  on_attach = function(bufnr)
+    local gs = require("gitsigns")
+    local function map(lhs, rhs, desc)
+      vim.keymap.set("n", lhs, rhs, { buffer = bufnr, desc = desc })
+    end
+    map("]h", function()
+      gs.nav_hunk("next")
+    end, "Git: next hunk")
+    map("[h", function()
+      gs.nav_hunk("prev")
+    end, "Git: previous hunk")
+    map("<leader>hp", gs.preview_hunk, "Git: preview hunk")
+    map("<leader>hr", gs.reset_hunk, "Git: reset hunk")
+  end,
+})
 
 ------------------------------------------------------------
 -- LSP

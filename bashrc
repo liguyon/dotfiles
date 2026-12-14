@@ -30,8 +30,9 @@ export FZF_DEFAULT_COMMAND="fd --type f"
 
 # Aliases
 alias vim=nvim
-alias ls="ls -lh --color=auto"
-alias la="ls -a"
+alias ls="ls -h --color=auto"
+alias ll="ls -l"
+alias la="ll -a"
 
 vf() {
     nvim "$(fzf)"
@@ -42,3 +43,4 @@ bf() {
 }
 
 eval "$(zoxide init bash)"
+. "$HOME/.cargo/env"
